@@ -60,12 +60,13 @@ def agregar():
     return jsonify({"status": "ok"})
 
 # -------------------------
-# EDITAR
+# EDITAR (JSON compatible)
 # -------------------------
 @app.route("/editar/<int:persona_id>", methods=["POST"])
 def editar(persona_id):
-    nombre = request.form["nombre"]
-    correo = request.form["correo"]
+    data = request.json
+    nombre = data["nombre"]
+    correo = data["correo"]
 
     conn = get_conn()
     cursor = conn.cursor()
@@ -97,3 +98,4 @@ if __name__ == "__main__":
     init_db()
     port = int(os.environ.get("PORT", 5000))  # Render asigna el puerto
     app.run(host="0.0.0.0", port=port)
+
